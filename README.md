@@ -1,27 +1,27 @@
-# Movie Search App with API Integration
+# Приложение для поиска фильмов с интеграцией API
 
-Student project: Movie & TV Show search application using a public API.
+Студенческий проект: приложение для поиска фильмов и телешоу с использованием публичного API.
 
-## Description
+## Описание
 
-This website allows users to search for movies and TV shows by title.  
-When a search is performed, a request is sent to the TVMaze API and results are displayed with posters.  
-Clicking on a card opens detailed information about the title.
+Этот сайт позволяет пользователям искать фильмы и телешоу по названию.  
+При выполнении поиска отправляется запрос к API TVMaze, а результаты отображаются вместе с постерами.  
+Нажатие на карточку открывает подробную информацию о названии.
 
-## Features
+## Возможности
 
-- Search movies and TV shows
-- Display posters and basic info
-- Detailed view (rating, summary, genres, network)
-- Clean pink-red design
-- Works **without an API key**
+- Поиск фильмов и телешоу
+- Отображение постеров и основной информации
+- Подробный просмотр (рейтинг, краткое описание, жанры, телеканал)
+- Аккуратный розово-красный дизайн
+- Работает **без API-ключа**
 
-## Technologies
+## Технологии
 
 - HTML5
 - CSS3
 - JavaScript (Fetch API)
-- TVMaze API (free, no key required)
+- TVMaze API (бесплатный, ключ не требуется)
 
 ## API
 
@@ -29,14 +29,14 @@ Clicking on a card opens detailed information about the title.
 https://api.tvmaze.com/search/shows?q=title
 ```
 
-No API key is needed.
+API-ключ не нужен.
 
-## How to run
+## Как запустить
 
-1. Download all project files
-2. Open `index.html` in your browser
+1. Скачайте все файлы проекта
+2. Откройте `index.html` в вашем браузере
 
-## Project structure
+## Структура проекта
 
 ```
 ├── index.html
@@ -45,7 +45,7 @@ No API key is needed.
 └── README.md
 ```
 
-## Author
+## Автор
 
-**Chokonov Islam**  
-Group: **SCA-25A**
+**Чоконов Ислам**  
+Группа: **SCA-25A**
