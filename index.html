@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Search</title>
+  <link rel="icon" href="photki/pop.png" type="image/x-icon">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg"></div>
+
+  <div class="container">
+    <header>
+      <h1>🎬 Movie Search</h1>
+      <p class="subtitle">Find movies & TV shows with API</p>
+    </header>
+
+    <form id="searchForm" class="search-form">
+      <input 
+        type="text" 
+        id="searchInput" 
+        placeholder="Enter movie or series title..." 
+        autocomplete="off"
+      >
+      <button type="submit">Search</button>
+    </form>
+
+    <div id="loading" class="loading hidden">Searching...</div>
+    <div id="error" class="error hidden"></div>
+    <div id="results" class="results"></div>
+
+    <!-- Details -->
+    <div id="movieDetail" class="movie-detail hidden">
+      <button id="backBtn" class="back-btn">← Back</button>
+      <div class="detail-content">
+        <img id="detailPoster" src="" alt="Poster" class="detail-poster">
+        <div class="detail-info">
+          <h2 id="detailTitle"></h2>
+          <div class="detail-meta" id="detailMeta"></div>
+          <p id="detailPlot" class="detail-plot"></p>
+          <div id="detailExtra" class="detail-extra"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
