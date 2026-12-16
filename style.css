@@ -1,0 +1,439 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #0f0a0d;
+  color: #ffe4e6;
+  min-height: 100vh;
+  padding: 30px 16px;
+}
+
+.bg {
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse at 15% 15%, rgba(244, 63, 94, 0.18) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 85%, rgba(225, 29, 72, 0.12) 0%, transparent 50%),
+    #0f0a0d;
+  z-index: -1;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+header h1 {
+  font-size: 36px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #fb7185, #e11d48);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  margin-top: 8px;
+  color: #9f1239;
+  font-size: 15px;
+}
+
+/* ===== Поиск ===== */
+.search-form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.search-form input {
+  flex: 1;
+  padding: 16px 20px;
+  background: rgba(30, 10, 20, 0.8);
+  border: 1px solid rgba(251, 113, 133, 0.25);
+  border-radius: 14px;
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.search-form input::placeholder {
+  color: #9f1239;
+}
+
+.search-form input:focus {
+  border-color: #fb7185;
+  box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.2);
+}
+
+.search-form button {
+  padding: 16px 28px;
+  background: linear-gradient(135deg, #e11d48, #be123c);
+  border: none;
+  border-radius: 14px;
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.search-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(225, 29, 72, 0.4);
+}
+
+/* ===== Состояния ===== */
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #fb7185;
+  font-size: 17px;
+}
+
+.error {
+  background: rgba(225, 29, 72, 0.15);
+  color: #fb7185;
+  padding: 16px;
+  border-radius: 12px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ===== Результаты ===== */
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.movie-card {
+  background: rgba(30, 10, 20, 0.7);
+  border: 1px solid rgba(251, 113, 133, 0.15);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.movie-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(251, 113, 133, 0.45);
+  box-shadow: 0 12px 30px rgba(225, 29, 72, 0.2);
+}
+
+.movie-card img {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  background: #1a0a10;
+}
+
+.movie-card .info {
+  padding: 14px;
+}
+
+.movie-card h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+  color: #fecdd3;
+  line-height: 1.3;
+}
+
+.movie-card .year {
+  font-size: 13px;
+  color: #9f1239;
+}
+
+/* ===== Детальная страница ===== */
+.movie-detail {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.back-btn {
+  background: none;
+  border: 1px solid rgba(251, 113, 133, 0.35);
+  color: #fb7185;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-bottom: 24px;
+  transition: 0.2s;
+}
+
+.back-btn:hover {
+  background: rgba(251, 113, 133, 0.1);
+}
+
+.detail-content {
+  display: flex;
+  gap: 32px;
+  background: rgba(30, 10, 20, 0.75);
+  border: 1px solid rgba(251, 113, 133, 0.2);
+  border-radius: 20px;
+  padding: 28px;
+}
+
+.detail-poster {
+  width: 260px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #1a0a10;
+}
+
+.detail-info h2 {
+  font-size: 28px;
+  margin-bottom: 12px;
+  color: #fecdd3;
+}
+
+.detail-meta {
+  font-size: 14px;
+  color: #fb7185;
+  margin-bottom: 18px;
+  line-height: 1.6;
+}
+
+.detail-plot {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #e2e8f0;
+  margin-bottom: 20px;
+}
+
+.detail-extra {
+  font-size: 14px;
+  color: #94a3b8;
+  line-height: 1.7;
+}
+
+.detail-extra span {
+  color: #fecdd3;
+}
+
+@media (max-width: 700px) {
+  .detail-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .detail-poster {
+    width: 200px;
+  }
+  header h1 {
+    font-size: 28px;
+  }
+  .search-form {
+    flex-direction: column;
+  }
+}
+
+
+/* ===== Вкладки и фильтры ===== */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.tabs,
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tab,
+.reset-btn,
+.filters select {
+  padding: 10px 16px;
+  background: rgba(30, 10, 20, 0.8);
+  border: 1px solid rgba(251, 113, 133, 0.25);
+  border-radius: 12px;
+  color: #fecdd3;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+  transition: 0.2s;
+}
+
+.tab:hover,
+.reset-btn:hover,
+.filters select:hover {
+  border-color: #fb7185;
+}
+
+.tab:focus-visible,
+.reset-btn:focus-visible,
+.filters select:focus,
+.fav-btn:focus-visible,
+.detail-fav-btn:focus-visible {
+  border-color: #fb7185;
+  box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.2);
+}
+
+.filters option {
+  background: #1a0a10;
+  color: #ffe4e6;
+}
+
+.tab.active {
+  background: linear-gradient(135deg, #e11d48, #be123c);
+  border-color: transparent;
+  color: #fff;
+  font-weight: 600;
+}
+
+.badge {
+  display: inline-block;
+  min-width: 20px;
+  margin-left: 4px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: rgba(251, 113, 133, 0.2);
+  font-size: 12px;
+  text-align: center;
+}
+
+.tab.active .badge {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ===== Избранное ===== */
+.movie-card {
+  position: relative;
+}
+
+.fav-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 10, 13, 0.75);
+  border: 1px solid rgba(251, 113, 133, 0.4);
+  border-radius: 50%;
+  color: #fb7185;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.fav-btn:hover {
+  transform: scale(1.12);
+  background: rgba(225, 29, 72, 0.3);
+}
+
+.fav-btn.active {
+  background: rgba(225, 29, 72, 0.35);
+  border-color: #fb7185;
+}
+
+.detail-fav-btn {
+  background: none;
+  border: 1px solid rgba(251, 113, 133, 0.35);
+  color: #fb7185;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-bottom: 18px;
+  transition: 0.2s;
+}
+
+.detail-fav-btn:hover {
+  background: rgba(251, 113, 133, 0.1);
+}
+
+.detail-fav-btn.active {
+  background: linear-gradient(135deg, #e11d48, #be123c);
+  border-color: transparent;
+  color: #fff;
+}
+
+.empty-note {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 32px 0;
+  color: #fda4af;
+}
+
+/* ===== Похожие фильмы ===== */
+.similar {
+  margin-top: 32px;
+}
+
+.similar-title {
+  font-size: 20px;
+  color: #fb7185;
+  margin-bottom: 16px;
+}
+
+.similar-list {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 8px 2px 16px;
+  scroll-snap-type: x proximity;
+  scrollbar-color: rgba(251, 113, 133, 0.4) transparent;
+}
+
+.similar-list .movie-card {
+  flex: 0 0 160px;
+  scroll-snap-align: start;
+}
+
+.similar-list .movie-card img {
+  height: auto;
+  aspect-ratio: 210 / 295;
+}
+
+.similar-list .movie-card .info {
+  padding: 10px;
+}
+
+.similar-list .movie-card h3 {
+  font-size: 13px;
+}
+
+.similar-note {
+  color: #fda4af;
+  font-size: 14px;
+}
+
+@media (max-width: 700px) {
+  .filters {
+    width: 100%;
+  }
+  .filters select {
+    flex: 1 1 120px;
+  }
+}
