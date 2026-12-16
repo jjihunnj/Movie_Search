@@ -247,3 +247,193 @@ header h1 {
     flex-direction: column;
   }
 }
+
+
+/* ===== Вкладки и фильтры ===== */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.tabs,
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tab,
+.reset-btn,
+.filters select {
+  padding: 10px 16px;
+  background: rgba(30, 10, 20, 0.8);
+  border: 1px solid rgba(251, 113, 133, 0.25);
+  border-radius: 12px;
+  color: #fecdd3;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+  transition: 0.2s;
+}
+
+.tab:hover,
+.reset-btn:hover,
+.filters select:hover {
+  border-color: #fb7185;
+}
+
+.tab:focus-visible,
+.reset-btn:focus-visible,
+.filters select:focus,
+.fav-btn:focus-visible,
+.detail-fav-btn:focus-visible {
+  border-color: #fb7185;
+  box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.2);
+}
+
+.filters option {
+  background: #1a0a10;
+  color: #ffe4e6;
+}
+
+.tab.active {
+  background: linear-gradient(135deg, #e11d48, #be123c);
+  border-color: transparent;
+  color: #fff;
+  font-weight: 600;
+}
+
+.badge {
+  display: inline-block;
+  min-width: 20px;
+  margin-left: 4px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: rgba(251, 113, 133, 0.2);
+  font-size: 12px;
+  text-align: center;
+}
+
+.tab.active .badge {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ===== Избранное ===== */
+.movie-card {
+  position: relative;
+}
+
+.fav-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 10, 13, 0.75);
+  border: 1px solid rgba(251, 113, 133, 0.4);
+  border-radius: 50%;
+  color: #fb7185;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.fav-btn:hover {
+  transform: scale(1.12);
+  background: rgba(225, 29, 72, 0.3);
+}
+
+.fav-btn.active {
+  background: rgba(225, 29, 72, 0.35);
+  border-color: #fb7185;
+}
+
+.detail-fav-btn {
+  background: none;
+  border: 1px solid rgba(251, 113, 133, 0.35);
+  color: #fb7185;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-bottom: 18px;
+  transition: 0.2s;
+}
+
+.detail-fav-btn:hover {
+  background: rgba(251, 113, 133, 0.1);
+}
+
+.detail-fav-btn.active {
+  background: linear-gradient(135deg, #e11d48, #be123c);
+  border-color: transparent;
+  color: #fff;
+}
+
+.empty-note {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 32px 0;
+  color: #fda4af;
+}
+
+/* ===== Похожие фильмы ===== */
+.similar {
+  margin-top: 32px;
+}
+
+.similar-title {
+  font-size: 20px;
+  color: #fb7185;
+  margin-bottom: 16px;
+}
+
+.similar-list {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 8px 2px 16px;
+  scroll-snap-type: x proximity;
+  scrollbar-color: rgba(251, 113, 133, 0.4) transparent;
+}
+
+.similar-list .movie-card {
+  flex: 0 0 160px;
+  scroll-snap-align: start;
+}
+
+.similar-list .movie-card img {
+  height: auto;
+  aspect-ratio: 210 / 295;
+}
+
+.similar-list .movie-card .info {
+  padding: 10px;
+}
+
+.similar-list .movie-card h3 {
+  font-size: 13px;
+}
+
+.similar-note {
+  color: #fda4af;
+  font-size: 14px;
+}
+
+@media (max-width: 700px) {
+  .filters {
+    width: 100%;
+  }
+  .filters select {
+    flex: 1 1 120px;
+  }
+}
