@@ -26,6 +26,30 @@
       <button type="submit">Search</button>
     </form>
 
+    <!-- Tabs + filters -->
+    <div id="toolbar" class="toolbar">
+      <div class="tabs">
+        <button type="button" id="homeBtn" class="tab active">Browse</button>
+        <button type="button" id="favBtn" class="tab">❤ Favorites <span id="favCount" class="badge">0</span></button>
+      </div>
+      <div class="filters">
+        <select id="genreFilter" aria-label="Genre"></select>
+        <select id="ratingFilter" aria-label="Minimum rating">
+          <option value="0">Any rating</option>
+          <option value="6">6+</option>
+          <option value="7">7+</option>
+          <option value="8">8+</option>
+        </select>
+        <select id="sortFilter" aria-label="Sort by">
+          <option value="default">Default order</option>
+          <option value="rating">Top rated</option>
+          <option value="year">Newest</option>
+          <option value="name">A–Z</option>
+        </select>
+        <button type="button" id="resetFilters" class="reset-btn">Reset</button>
+      </div>
+    </div>
+
     <div id="loading" class="loading hidden">Searching...</div>
     <div id="error" class="error hidden"></div>
     <div id="results" class="results"></div>
@@ -38,10 +62,16 @@
         <div class="detail-info">
           <h2 id="detailTitle"></h2>
           <div class="detail-meta" id="detailMeta"></div>
+          <button type="button" id="detailFavBtn" class="detail-fav-btn"></button>
           <p id="detailPlot" class="detail-plot"></p>
           <div id="detailExtra" class="detail-extra"></div>
         </div>
       </div>
+
+      <section id="similarSection" class="similar hidden">
+        <h3 class="similar-title">Similar movies & shows</h3>
+        <div id="similarList" class="similar-list"></div>
+      </section>
     </div>
   </div>
 
